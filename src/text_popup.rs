@@ -99,6 +99,11 @@ fn get_text_node(text_popup_event: &TextPopupEvent) -> TextPopupTextNode {
         },
         align_items: AlignItems::Center,
         justify_content: JustifyContent::Center,
+        column_gap: if text_popup_event.icon.is_some() {
+            Val::Px(20.)
+        } else {
+            Val::Auto
+        },
         ..Default::default()
     };
     // match text_popup_event.location {
