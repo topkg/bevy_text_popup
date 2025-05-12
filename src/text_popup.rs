@@ -1,7 +1,10 @@
 use bevy::{
-    prelude::{Button, Commands, Node, Text},
+    prelude::*,
     text::{JustifyText, TextLayout},
-    ui::{AlignItems, Display, FlexDirection, GlobalZIndex, JustifyContent, PositionType, Val},
+    ui::{
+        AlignItems, Display, FlexDirection, GlobalZIndex, JustifyContent, PositionType, UiRect,
+        Val, widget::ImageNode,
+    },
 };
 
 use crate::{
@@ -46,6 +49,7 @@ fn get_root_node(text_popup_event: &TextPopupEvent) -> TextPopupRootNode {
         align_items: AlignItems::Center,
         width: Val::Percent(100.),
         height: Val::Percent(100.),
+        padding: UiRect::percent(2., 2., 0., 0.),
         ..Default::default()
     };
     match text_popup_event.location {
@@ -83,7 +87,7 @@ fn get_root_node(text_popup_event: &TextPopupEvent) -> TextPopupRootNode {
 }
 
 fn get_text_node(text_popup_event: &TextPopupEvent) -> TextPopupTextNode {
-    let mut node = Node {
+    let node = Node {
         position_type: PositionType::Absolute,
         border: text_popup_event.border,
         padding: text_popup_event.padding,
@@ -172,6 +176,17 @@ fn spawn_text_popup(
     }
     let root_id = spawned_root.id();
     spawned_root.with_children(|commands| {
+        if let Some(ref icon) = text_popup_event.icon {
+            commands.spawn((
+                ImageNode::new(icon.clone()),
+                Node {
+                    width: Val::Px(64.),
+                    height: Val::Px(64.),
+                    ..default()
+                },
+            ));
+        }
+
         commands
             .spawn((
                 text_node.node,

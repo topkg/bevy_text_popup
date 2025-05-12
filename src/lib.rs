@@ -1,6 +1,8 @@
 #![doc = include_str!("../README.md")]
 
 use bevy::{
+    asset::Handle,
+    image::Image,
     prelude::{
         Alpha, App, Color, Commands, Component, Entity, Event, Name, Node, Plugin, Text, Update,
         default,
@@ -75,6 +77,7 @@ pub struct TextPopupEvent {
     pub timeout: TextPopupTimeout,
     pub name: Option<Name>,
     pub notify: bool,
+    pub icon: Option<Handle<Image>>,
 }
 
 impl Default for TextPopupEvent {
@@ -100,6 +103,7 @@ impl Default for TextPopupEvent {
             timeout: TextPopupTimeout::Never,
             name: None,
             notify: false,
+            icon: None,
         }
     }
 }
