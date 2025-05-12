@@ -176,26 +176,6 @@ fn spawn_text_popup(
     }
     let root_id = spawned_root.id();
     spawned_root.with_children(|commands| {
-        if let Some(ref icon) = text_popup_event.icon {
-            commands.spawn((
-                ImageNode::new(icon.clone()),
-                Node {
-                    width: Val::Px(64.),
-                    height: Val::Px(64.),
-                    right: Val::Percent(5.),
-                    ..default()
-                },
-            ));
-
-            commands.spawn((
-                text_node.text,
-                text_node.text_layout,
-                text_node.text_font,
-                text_node.text_color,
-            ));
-            return;
-        }
-
         commands
             .spawn((
                 text_node.node,
@@ -203,6 +183,18 @@ fn spawn_text_popup(
                 text_node.background_color,
             ))
             .with_children(|commands| {
+                if let Some(ref icon) = text_popup_event.icon {
+                    commands.spawn((
+                        ImageNode::new(icon.clone()),
+                        Node {
+                            width: Val::Px(64.),
+                            height: Val::Px(64.),
+                            right: Val::Percent(5.),
+                            ..default()
+                        },
+                    ));
+                }
+
                 commands.spawn((
                     text_node.text,
                     text_node.text_layout,
