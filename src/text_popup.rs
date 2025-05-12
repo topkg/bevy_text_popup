@@ -95,8 +95,8 @@ fn get_text_node(text_popup_event: &TextPopupEvent) -> TextPopupTextNode {
             node.top = Val::Px(y);
         },
         TextPopupLocation::CustomBottomRight(x, y) => {
-            node.right = Val::Px(x);
-            node.bottom = Val::Px(y);
+            node.right = Val::Percent(x);
+            node.bottom = Val::Percent(y);
         },
     };
     TextPopupTextNode {
