@@ -1,7 +1,6 @@
 use bevy::{
     prelude::{Button, Commands, Node, Text},
     text::{JustifyText, TextLayout},
-    time::Time,
     ui::{AlignItems, Display, FlexDirection, GlobalZIndex, JustifyContent, PositionType, Val},
 };
 
@@ -11,17 +10,12 @@ use crate::{
     TextPopupTextNode, TextPopupTimeout,
 };
 
-pub fn generate_text_popup_from_event(
-    commands: &mut Commands,
-    time: &Time,
-    text_popup_event: &TextPopupEvent,
-) {
+pub fn generate_text_popup_from_event(commands: &mut Commands, text_popup_event: &TextPopupEvent) {
     let root_node = get_root_node(text_popup_event);
     let text_node = get_text_node(text_popup_event);
     let action_node = get_action_node();
     spawn_text_popup(
         commands,
-        time,
         text_popup_event,
         root_node,
         text_node,
@@ -122,7 +116,6 @@ fn get_action_node() -> TextPopupActionNode {
 
 fn spawn_text_popup(
     commands: &mut Commands,
-    time: &Time,
     text_popup_event: &TextPopupEvent,
     root_node: TextPopupRootNode,
     text_node: TextPopupTextNode,
@@ -141,7 +134,7 @@ fn spawn_text_popup(
 
     let spawned_root = if let TextPopupTimeout::Seconds(seconds) = text_popup_event.timeout {
         spawned_root.insert(TextPopupExpires {
-            expiration_time: time.elapsed_secs_f64() + seconds as f64,
+            expiration_time: seconds as f64,
         })
     } else {
         spawned_root.insert(TextPopupNeverExpires)
