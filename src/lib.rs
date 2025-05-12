@@ -2,8 +2,8 @@
 
 use bevy::{
     prelude::{
-        default, Alpha, App, Color, Commands, Component, Entity, Event, Name, Node, Plugin, Text,
-        Update,
+        Alpha, App, Color, Commands, Component, Entity, Event, Name, Node, Plugin, Text, Update,
+        default,
     },
     text::{JustifyText, TextColor, TextFont, TextLayout},
     ui::{BackgroundColor, BorderColor, GlobalZIndex, UiRect, Val},
@@ -21,6 +21,14 @@ pub struct TextPopupNeverExpires;
 #[derive(Debug, Component)]
 pub struct TextPopupExpires {
     pub expiration_time: f64,
+}
+
+impl Default for TextPopupExpires {
+    fn default() -> Self {
+        Self {
+            expiration_time: 5.,
+        }
+    }
 }
 
 #[derive(Debug, Default)]
