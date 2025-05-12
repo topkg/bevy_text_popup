@@ -16,6 +16,10 @@ mod text_popup;
 pub struct TextPopup;
 
 #[derive(Debug, Component)]
+#[require(TextPopupExpires)]
+pub struct Notify;
+
+#[derive(Debug, Component)]
 pub struct TextPopupNeverExpires;
 
 #[derive(Debug, Component)]
@@ -70,6 +74,7 @@ pub struct TextPopupEvent {
     pub z_index: GlobalZIndex,
     pub timeout: TextPopupTimeout,
     pub name: Option<Name>,
+    pub notify: bool,
 }
 
 impl Default for TextPopupEvent {
@@ -94,6 +99,7 @@ impl Default for TextPopupEvent {
             z_index: GlobalZIndex(i32::MAX),
             timeout: TextPopupTimeout::Never,
             name: None,
+            notify: false,
         }
     }
 }

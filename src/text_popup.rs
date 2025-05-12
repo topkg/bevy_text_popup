@@ -6,9 +6,9 @@ use bevy::{
 };
 
 use crate::{
-    TextPopup, TextPopupActionNode, TextPopupButtonActionData, TextPopupEvent, TextPopupExpires,
-    TextPopupLocation, TextPopupNeverExpires, TextPopupRootNode, TextPopupTextNode,
-    TextPopupTimeout,
+    Notify, TextPopup, TextPopupActionNode, TextPopupButtonActionData, TextPopupEvent,
+    TextPopupExpires, TextPopupLocation, TextPopupNeverExpires, TextPopupRootNode,
+    TextPopupTextNode, TextPopupTimeout,
 };
 
 pub fn generate_text_popup_from_event(
@@ -135,6 +135,10 @@ fn spawn_text_popup(
         root_node.background_color,
         z_index,
     ));
+    if text_popup_event.notify {
+        spawned_root.insert(Notify);
+    }
+
     let spawned_root = if let TextPopupTimeout::Seconds(seconds) = text_popup_event.timeout {
         spawned_root.insert(TextPopupExpires {
             expiration_time: time.elapsed_secs_f64() + seconds as f64,
