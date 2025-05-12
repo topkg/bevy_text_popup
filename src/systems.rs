@@ -5,8 +5,8 @@ use bevy::{
 };
 
 use crate::{
-    text_popup::generate_text_popup_from_event, TextPopupButtonActionData, TextPopupEvent,
-    TextPopupExpires,
+    TextPopupButtonActionData, TextPopupEvent, TextPopupExpires,
+    text_popup::generate_text_popup_from_event,
 };
 
 pub fn handle_text_popup_events(
@@ -21,12 +21,13 @@ pub fn handle_text_popup_events(
 
 pub fn cleanup_expired_text_popups(
     mut commands: Commands,
-    text_popups: Query<(Entity, &TextPopupExpires)>,
+    mut text_popups: Query<(Entity, &mut TextPopupExpires)>,
     time: Res<Time>,
 ) {
-    let current_time = time.elapsed_secs_f64();
-    for (entity, text_popup) in text_popups.iter() {
-        if text_popup.expiration_time < current_time {
+    for (entity, mut text_popup) in text_popups.iter_mut() {
+        text_popup.expiration_time -= time.delta_secs_f64();
+
+        if text_popup.expiration_time < 0. {
             commands.entity(entity).despawn();
         }
     }
