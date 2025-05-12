@@ -182,9 +182,18 @@ fn spawn_text_popup(
                 Node {
                     width: Val::Px(64.),
                     height: Val::Px(64.),
+                    right: Val::Percent(5.),
                     ..default()
                 },
             ));
+
+            commands.spawn((
+                text_node.text,
+                text_node.text_layout,
+                text_node.text_font,
+                text_node.text_color,
+            ));
+            return;
         }
 
         commands
