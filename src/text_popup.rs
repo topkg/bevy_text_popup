@@ -92,7 +92,11 @@ fn get_text_node(text_popup_event: &TextPopupEvent) -> TextPopupTextNode {
         border: text_popup_event.border,
         padding: text_popup_event.padding,
         margin: text_popup_event.margin,
-        flex_direction: FlexDirection::Column,
+        flex_direction: if text_popup_event.icon.is_some() {
+            FlexDirection::Row
+        } else {
+            FlexDirection::Column
+        },
         align_items: AlignItems::Center,
         justify_content: JustifyContent::Center,
         ..Default::default()
