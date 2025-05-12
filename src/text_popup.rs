@@ -38,7 +38,7 @@ fn get_root_node(text_popup_event: &TextPopupEvent) -> TextPopupRootNode {
         | TextPopupLocation::CustomBottomRight(_, _) => JustifyContent::End,
         TextPopupLocation::Custom(_, _) => JustifyContent::Start,
     };
-    let node = Node {
+    let mut node = Node {
         position_type: PositionType::Absolute,
         display: Display::Flex,
         flex_direction: FlexDirection::Row,
@@ -46,23 +46,6 @@ fn get_root_node(text_popup_event: &TextPopupEvent) -> TextPopupRootNode {
         align_items: AlignItems::Center,
         width: Val::Percent(100.),
         height: Val::Percent(100.),
-        ..Default::default()
-    };
-    TextPopupRootNode {
-        node,
-        background_color: text_popup_event.modal.unwrap_or_default(),
-    }
-}
-
-fn get_text_node(text_popup_event: &TextPopupEvent) -> TextPopupTextNode {
-    let mut node = Node {
-        position_type: PositionType::Absolute,
-        border: text_popup_event.border,
-        padding: text_popup_event.padding,
-        margin: text_popup_event.margin,
-        flex_direction: FlexDirection::Column,
-        align_items: AlignItems::Center,
-        justify_content: JustifyContent::Center,
         ..Default::default()
     };
     match text_popup_event.location {
@@ -93,6 +76,51 @@ fn get_text_node(text_popup_event: &TextPopupEvent) -> TextPopupTextNode {
             node.bottom = Val::Percent(y);
         },
     };
+    TextPopupRootNode {
+        node,
+        background_color: text_popup_event.modal.unwrap_or_default(),
+    }
+}
+
+fn get_text_node(text_popup_event: &TextPopupEvent) -> TextPopupTextNode {
+    let mut node = Node {
+        position_type: PositionType::Absolute,
+        border: text_popup_event.border,
+        padding: text_popup_event.padding,
+        margin: text_popup_event.margin,
+        flex_direction: FlexDirection::Column,
+        align_items: AlignItems::Center,
+        justify_content: JustifyContent::Center,
+        ..Default::default()
+    };
+    // match text_popup_event.location {
+    //     TextPopupLocation::TopLeft | TextPopupLocation::Top => {
+    //         node.top = Val::Percent(0.);
+    //     },
+    //     TextPopupLocation::TopRight => {
+    //         node.top = Val::Percent(0.);
+    //         node.right = Val::Percent(0.);
+    //     },
+    //     TextPopupLocation::Left => node.left = Val::Percent(0.),
+    //     TextPopupLocation::Center => {},
+    //     TextPopupLocation::Right => node.right = Val::Percent(0.),
+    //     TextPopupLocation::BottomLeft | TextPopupLocation::Bottom => {
+    //         node.bottom = Val::Percent(0.);
+    //     },
+    //
+    //     TextPopupLocation::BottomRight => {
+    //         node.bottom = Val::Percent(0.);
+    //         node.right = Val::Percent(0.);
+    //     },
+    //     TextPopupLocation::Custom(x, y) => {
+    //         node.left = Val::Px(x);
+    //         node.top = Val::Px(y);
+    //     },
+    //     TextPopupLocation::CustomBottomRight(x, y) => {
+    //         node.right = Val::Percent(x);
+    //         node.bottom = Val::Percent(y);
+    //     },
+    // };
     TextPopupTextNode {
         node,
         border_color: text_popup_event.border_color,
