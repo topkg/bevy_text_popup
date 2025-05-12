@@ -38,9 +38,10 @@ fn get_root_node(text_popup_event: &TextPopupEvent) -> TextPopupRootNode {
         TextPopupLocation::Top | TextPopupLocation::Center | TextPopupLocation::Bottom => {
             JustifyContent::Center
         },
-        TextPopupLocation::TopRight | TextPopupLocation::Right | TextPopupLocation::BottomRight => {
-            JustifyContent::End
-        },
+        TextPopupLocation::TopRight
+        | TextPopupLocation::Right
+        | TextPopupLocation::BottomRight
+        | TextPopupLocation::CustomBottomRight(_, _) => JustifyContent::End,
         TextPopupLocation::Custom(_, _) => JustifyContent::Start,
     };
     let node = Node {
@@ -71,20 +72,31 @@ fn get_text_node(text_popup_event: &TextPopupEvent) -> TextPopupTextNode {
         ..Default::default()
     };
     match text_popup_event.location {
-        TextPopupLocation::TopLeft | TextPopupLocation::Top | TextPopupLocation::TopRight => {
+        TextPopupLocation::TopLeft | TextPopupLocation::Top => {
             node.top = Val::Percent(0.);
+        },
+        TextPopupLocation::TopRight => {
+            node.top = Val::Percent(0.);
+            node.right = Val::Percent(0.);
         },
         TextPopupLocation::Left => node.left = Val::Percent(0.),
         TextPopupLocation::Center => {},
         TextPopupLocation::Right => node.right = Val::Percent(0.),
-        TextPopupLocation::BottomLeft
-        | TextPopupLocation::Bottom
-        | TextPopupLocation::BottomRight => {
+        TextPopupLocation::BottomLeft | TextPopupLocation::Bottom => {
             node.bottom = Val::Percent(0.);
+        },
+
+        TextPopupLocation::BottomRight => {
+            node.bottom = Val::Percent(0.);
+            node.right = Val::Percent(0.);
         },
         TextPopupLocation::Custom(x, y) => {
             node.left = Val::Px(x);
             node.top = Val::Px(y);
+        },
+        TextPopupLocation::CustomBottomRight(x, y) => {
+            node.right = Val::Px(x);
+            node.bottom = Val::Px(y);
         },
     };
     TextPopupTextNode {
