@@ -2,6 +2,7 @@
 
 use bevy::{
     asset::Handle,
+    ecs::system::EntityCommands,
     image::Image,
     prelude::{
         Alpha, App, Color, Commands, Component, Entity, Event, Name, Node, Plugin, Text, Update,
@@ -78,6 +79,7 @@ pub struct TextPopupEvent {
     pub name: Option<Name>,
     pub notify: bool,
     pub icon: Option<Handle<Image>>,
+    pub add_flag: Option<fn(&mut EntityCommands)>,
 }
 
 impl Default for TextPopupEvent {
@@ -104,6 +106,7 @@ impl Default for TextPopupEvent {
             name: None,
             notify: false,
             icon: None,
+            add_flag: None,
         }
     }
 }

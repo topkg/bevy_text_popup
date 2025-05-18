@@ -173,6 +173,10 @@ fn spawn_text_popup(
         spawned_root.insert(Notify);
     }
 
+    if let Some(add_flag) = text_popup_event.add_flag {
+        add_flag(&mut spawned_root);
+    }
+
     let spawned_root = if let TextPopupTimeout::Seconds(seconds) = text_popup_event.timeout {
         spawned_root.insert(TextPopupExpires {
             expiration_time: seconds as f64,
