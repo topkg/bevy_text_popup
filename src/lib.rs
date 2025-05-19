@@ -19,7 +19,6 @@ mod text_popup;
 pub struct TextPopup;
 
 #[derive(Debug, Component)]
-#[require(TextPopupExpires)]
 pub struct Notify;
 
 #[derive(Debug, Component)]
