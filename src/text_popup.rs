@@ -8,7 +8,7 @@ use bevy::{
 };
 
 use crate::{
-    Notify, TextPopup, TextPopupActionNode, TextPopupButtonActionData, TextPopupEvent,
+    LevelTips, Notify, TextPopup, TextPopupActionNode, TextPopupButtonActionData, TextPopupEvent,
     TextPopupExpires, TextPopupLocation, TextPopupNeverExpires, TextPopupRootNode,
     TextPopupTextNode, TextPopupTimeout,
 };
@@ -171,6 +171,10 @@ fn spawn_text_popup(
     ));
     if text_popup_event.notify {
         spawned_root.insert(Notify);
+    }
+
+    if text_popup_event.level_tips {
+        spawned_root.insert(LevelTips);
     }
 
     if let Some(add_flag) = text_popup_event.add_flag {

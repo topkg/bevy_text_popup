@@ -22,6 +22,9 @@ pub struct TextPopup;
 pub struct Notify;
 
 #[derive(Debug, Component)]
+pub struct LevelTips;
+
+#[derive(Debug, Component)]
 pub struct TextPopupNeverExpires;
 
 #[derive(Debug, Component)]
@@ -77,6 +80,7 @@ pub struct TextPopupEvent {
     pub timeout: TextPopupTimeout,
     pub name: Option<Name>,
     pub notify: bool,
+    pub level_tips: bool,
     pub icon: Option<Handle<Image>>,
     pub add_flag: Option<fn(&mut EntityCommands)>,
 }
@@ -104,6 +108,7 @@ impl Default for TextPopupEvent {
             timeout: TextPopupTimeout::Never,
             name: None,
             notify: false,
+            level_tips: false,
             icon: None,
             add_flag: None,
         }
