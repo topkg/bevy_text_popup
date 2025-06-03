@@ -61,7 +61,7 @@ pub struct TextPopupTextNode {
 pub struct TextPopupActionNode(pub Node);
 
 /// Users send these events to create text popups.
-#[derive(Debug, Event)]
+#[derive(Event)]
 pub struct TextPopupEvent {
     pub content: String,
     pub text_font: TextFont,
@@ -82,8 +82,10 @@ pub struct TextPopupEvent {
     pub notify: bool,
     pub level_tips: bool,
     pub icon: Option<Handle<Image>>,
-    pub add_flag: Option<fn(&mut EntityCommands)>,
+    pub add_flag: Option<AddFlagCallback>,
 }
+
+pub type AddFlagCallback = Box<dyn Fn(&mut EntityCommands) + Send + Sync + 'static>;
 
 impl Default for TextPopupEvent {
     fn default() -> Self {

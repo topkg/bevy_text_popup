@@ -177,7 +177,7 @@ fn spawn_text_popup(
         spawned_root.insert(LevelTips);
     }
 
-    if let Some(add_flag) = text_popup_event.add_flag {
+    if let Some(add_flag) = &text_popup_event.add_flag {
         add_flag(&mut spawned_root);
     }
 
