@@ -29,9 +29,10 @@ pub fn generate_text_popup_from_event(commands: &mut Commands, text_popup_event:
 
 fn get_root_node(text_popup_event: &TextPopupEvent) -> TextPopupRootNode {
     let justify_content = match text_popup_event.location {
-        TextPopupLocation::TopLeft | TextPopupLocation::Left | TextPopupLocation::BottomLeft => {
-            JustifyContent::Start
-        },
+        TextPopupLocation::TopLeft
+        | TextPopupLocation::Left
+        | TextPopupLocation::BottomLeft
+        | TextPopupLocation::CustomPercent(_, _) => JustifyContent::Start,
         TextPopupLocation::Top | TextPopupLocation::Center | TextPopupLocation::Bottom => {
             JustifyContent::Center
         },
@@ -74,6 +75,10 @@ fn get_root_node(text_popup_event: &TextPopupEvent) -> TextPopupRootNode {
         TextPopupLocation::Custom(x, y) => {
             node.left = Val::Px(x);
             node.top = Val::Px(y);
+        },
+        TextPopupLocation::CustomPercent(x, y) => {
+            node.left = Val::Percent(x);
+            node.top = Val::Percent(y);
         },
         TextPopupLocation::CustomBottomRight(x, y) => {
             node.right = Val::Percent(x);
