@@ -174,9 +174,6 @@ fn spawn_text_popup(
         root_node.background_color,
         z_index,
     ));
-    if text_popup_event.notify {
-        spawned_root.insert(Notify);
-    }
 
     if text_popup_event.level_tips {
         spawned_root.insert(LevelTips);
@@ -184,6 +181,10 @@ fn spawn_text_popup(
 
     if let Some(add_flag) = text_popup_event.add_flag {
         add_flag(&mut spawned_root);
+    }
+
+    if text_popup_event.notify {
+        spawned_root.insert(Notify);
     }
 
     let spawned_root = if let TextPopupTimeout::Seconds(seconds) = text_popup_event.timeout {
