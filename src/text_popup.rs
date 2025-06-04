@@ -104,7 +104,7 @@ fn get_text_node(text_popup_event: &TextPopupEvent) -> TextPopupTextNode {
         },
         align_items: AlignItems::Center,
         justify_content: JustifyContent::Center,
-        column_gap: if text_popup_event.icon.is_some() {
+        column_gap: if text_popup_event.icon.is_some() && !text_popup_event.content.is_empty() {
             Val::Px(20.)
         } else {
             Val::Auto
@@ -214,7 +214,7 @@ fn spawn_text_popup(
                         Node {
                             width: Val::Px(width),
                             height: Val::Px(height),
-                            right: Val::Percent(5.),
+                            // right: Val::Percent(5.),
                             ..default()
                         },
                     ));
