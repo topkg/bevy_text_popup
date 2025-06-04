@@ -86,10 +86,21 @@ pub struct TextPopupEvent {
     pub add_flag: Option<fn(&mut EntityCommands)>,
 }
 
-#[derive(Debug)]
-struct IconConfig {
+#[derive(Debug, Default)]
+pub struct IconConfig {
     image: Handle<Image>,
     size: Option<Vec2>,
+}
+
+impl IconConfig {
+    pub fn with_image(image: Handle<Image>) -> Self {
+        Self { image, ..default() }
+    }
+
+    pub fn with_size(mut self, size: Vec2) -> Self {
+        self.size = Some(size);
+        self
+    }
 }
 
 impl Default for TextPopupEvent {
