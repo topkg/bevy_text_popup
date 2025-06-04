@@ -207,11 +207,13 @@ fn spawn_text_popup(
             ))
             .with_children(|commands| {
                 if let Some(ref icon) = text_popup_event.icon {
+                    let (width, height) = icon.size.map_or((64., 64.), |s| (s.x, s.y));
+
                     commands.spawn((
-                        ImageNode::new(icon.clone()),
+                        ImageNode::new(icon.image.clone()),
                         Node {
-                            width: Val::Px(64.),
-                            height: Val::Px(64.),
+                            width: Val::Px(width),
+                            height: Val::Px(height),
                             right: Val::Percent(5.),
                             ..default()
                         },
